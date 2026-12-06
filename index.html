@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b6e78">
+  <meta name="description" content="Peixe na Gurijuba: encontre o pescado da região, veja preço e disponibilidade e fale direto com o pescador pelo WhatsApp.">
+  <title>Peixe na Gurijuba | Pescado direto de quem pesca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="fatal hidden" id="fatalBanner" role="alert"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Peixe na Gurijuba, início">
+      <span class="brand-mark" aria-hidden="true">🐟</span>
+      <span><strong>Peixe na Gurijuba</strong><small>O pescado da nossa região</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Principal">
+      <a href="#catalogo">Encontrar peixe</a>
+      <a href="#como-funciona">Como funciona</a>
+      <button class="btn btn-outline js-panel-btn" type="button">Área do pescador</button>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <nav class="mobile-menu hidden" id="mobileMenu" aria-label="Menu">
+    <a href="#catalogo">Encontrar peixe</a>
+    <a href="#como-funciona">Como funciona</a>
+    <button class="btn btn-primary js-panel-btn" type="button">Área do pescador</button>
+  </nav>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Peixe fresco direto de quem pesca.</h1>
+        <p>Veja o que os pescadores da Gurijuba e região têm hoje, compare preços e combine a compra pelo WhatsApp. Sem intermediário.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Ver peixes disponíveis</a>
+          <button class="btn btn-ghost js-panel-btn" type="button" data-mode="signup">Sou pescador</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=1000&q=80" alt="Peixes frescos organizados em uma banca de mercado" width="1000" height="780">
+        <aside class="board" aria-label="Últimas ofertas publicadas">
+          <h2>Hoje no cais</h2>
+          <ul id="boardList"><li class="board-empty">Carregando ofertas…</li></ul>
+          <a class="board-link" href="#catalogo">Ver todas as ofertas</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalogo">
+      <div class="section-heading">
+        <h2>O que tem hoje?</h2>
+        <span class="results-count" id="resultsCount" aria-live="polite">Carregando…</span>
+      </div>
+      <div class="filters">
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Busque por peixe, pescador ou local" aria-label="Buscar ofertas"></label>
+        <select id="availabilityFilter" aria-label="Filtrar disponibilidade">
+          <option value="all">Todas as ofertas</option>
+          <option value="available">Disponíveis agora</option>
+          <option value="order">Aceita encomenda</option>
+        </select>
+        <select id="sortFilter" aria-label="Ordenar ofertas">
+          <option value="recent">Mais recentes</option>
+          <option value="price-asc">Menor preço</option>
+          <option value="price-desc">Maior preço</option>
+        </select>
+      </div>
+      <div class="fish-grid" id="fishGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <span aria-hidden="true">🐠</span>
+        <h3 id="emptyTitle">Nenhum peixe encontrado</h3>
+        <p id="emptyText">Tente mudar a busca ou os filtros.</p>
+        <button class="btn btn-outline hidden" id="retryOffers" type="button">Tentar de novo</button>
+      </div>
+    </section>
+
+    <section class="how" id="como-funciona">
+      <div class="section-heading stacked">
+        <h2>Comprar pescado, em três passos</h2>
+        <p>Uma ponte direta entre o pescador e quem compra.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-number">1</span><h3>Encontre</h3><p>Busque o peixe que você quer e veja foto, preço por quilo e quantidade.</p></li>
+        <li class="step"><span class="step-number">2</span><h3>Conheça o pescador</h3><p>Veja quem vende e onde encontrar a banca.</p></li>
+        <li class="step"><span class="step-number">3</span><h3>Combine pelo WhatsApp</h3><p>Reserve, encomende ou combine a retirada direto com o vendedor.</p></li>
+      </ol>
+    </section>
+
+    <section class="seller-banner">
+      <div>
+        <h2>Você pesca? Mostre seu pescado para mais gente.</h2>
+        <p>Crie sua conta, publique o peixe do dia com foto e preço, e receba contatos direto no seu WhatsApp.</p>
+      </div>
+      <button class="btn btn-white js-panel-btn" type="button" data-mode="signup">Criar conta de pescador</button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">🐟</span><span><strong>Peixe na Gurijuba</strong><small>Valorizando a pesca local</small></span></a>
+    <p>Preços e disponibilidade são informados pelos próprios pescadores. Confirme tudo com o vendedor antes de comprar.</p>
+  </footer>
+
+  <!-- Área do pescador -->
+  <div class="modal hidden" id="sellerModal" role="dialog" aria-modal="true" aria-labelledby="sellerTitle">
+    <div class="modal-card modal-wide" tabindex="-1">
+      <button class="close-modal" type="button" data-close aria-label="Fechar">×</button>
+
+      <div class="seller-view" id="viewLoading">
+        <h2 id="sellerTitle">Área do pescador</h2>
+        <p class="modal-intro">Carregando seu painel…</p>
+      </div>
+
+      <div class="seller-view hidden" id="viewAuth">
+        <h2 id="authTitle">Acesse sua conta</h2>
+        <p class="modal-intro" id="authIntro">Entre para publicar e gerenciar seu pescado.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Acesso do pescador">
+          <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true">Entrar</button>
+          <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false">Criar conta</button>
+        </div>
+        <form id="loginForm" class="auth-form" novalidate>
+          <label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+          <label>Senha<input name="password" type="password" required autocomplete="current-password" placeholder="Sua senha"></label>
+          <p class="form-error hidden" role="alert"></p>
+          <button class="btn btn-primary submit-btn" type="submit">Entrar no painel</button>
+          <button class="text-action" type="button" id="forgotPassword">Esqueci minha senha</button>
+        </form>
+        <form id="signupForm" class="auth-form hidden" novalidate>
+          <div class="form-grid">
+            <label class="full">Seu nome ou nome da banca<input name="seller" required autocomplete="name" placeholder="Ex.: João da Silva"></label>
+            <label class="full">WhatsApp com DDD<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Ex.: 91 99999-9999"></label>
+            <label class="full">Local da banca ou ponto de venda<input name="location" placeholder="Ex.: Mercado da Gurijuba, banca 04"></label>
+            <label class="full">E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+            <label class="full">Crie uma senha<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></label>
+          </div>
+          <p class="form-error hidden" role="alert"></p>
+          <button class="btn btn-primary submit-btn" type="submit">Criar conta de pescador</button>
+          <p class="form-hint">Seu WhatsApp aparece nas suas ofertas para os compradores falarem com você.</p>
+        </form>
+      </div>
+
+      <div class="seller-view hidden" id="viewNotice">
+        <div class="notice-icon" aria-hidden="true">✉️</div>
+        <h2 id="noticeTitle">Conta criada. Falta confirmar o e-mail.</h2>
+        <p class="modal-intro" id="noticeText"></p>
+        <div class="notice-actions">
+          <button class="btn btn-primary" type="button" id="noticeLogin">Já confirmei, quero entrar</button>
+          <button class="btn btn-outline" type="button" id="resendBtn">Reenviar e-mail</button>
+        </div>
+        <p class="form-hint">Não achou a mensagem? Olhe também a caixa de spam. O e-mail pode levar alguns minutos para chegar.</p>
+      </div>
+
+      <div class="seller-view hidden" id="viewRecovery">
+        <h2>Crie uma nova senha</h2>
+        <p class="modal-intro">Digite a nova senha da sua conta.</p>
+        <form id="recoveryForm" class="auth-form" novalidate>
+          <label>Nova senha<input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo de 6 caracteres"></label>
+          <label>Repita a nova senha<input name="confirm" type="password" required minlength="6" autocomplete="new-password"></label>
+          <p class="form-error hidden" role="alert"></p>
+          <button class="btn btn-primary submit-btn" type="submit">Salvar nova senha</button>
+        </form>
+      </div>
+
+      <div class="seller-view hidden" id="viewProfile">
+        <h2>Complete seu perfil de pescador</h2>
+        <p class="modal-intro">Sua conta já existe. Falta informar seu nome e WhatsApp para os compradores falarem com você.</p>
+        <form class="auth-form profile-form" id="profileForm" novalidate>
+          <label>Seu nome ou nome da banca<input name="seller" required placeholder="Ex.: João da Silva"></label>
+          <label>WhatsApp com DDD<input name="phone" required inputmode="tel" placeholder="Ex.: 91 99999-9999"></label>
+          <label>Local da banca ou ponto de venda<input name="location" placeholder="Ex.: Mercado da Gurijuba, banca 04"></label>
+          <p class="form-error hidden" role="alert"></p>
+          <button class="btn btn-primary submit-btn" type="submit">Salvar perfil e continuar</button>
+          <button class="text-action" type="button" id="profileLogout">Sair desta conta</button>
+        </form>
+      </div>
+
+      <div class="seller-view hidden" id="viewDashboard">
+        <div class="dashboard-heading">
+          <div><h2 id="dashboardGreeting">Meu painel</h2><p class="modal-intro" id="dashboardSummary">Publique seu pescado ou acompanhe suas ofertas.</p></div>
+          <button type="button" class="btn btn-outline btn-small" id="logoutBtn">Sair</button>
+        </div>
+        <div class="dashboard-tabs" role="tablist" aria-label="Painel">
+          <button type="button" class="dashboard-tab active" data-tab="new" role="tab" aria-selected="true">Nova oferta</button>
+          <button type="button" class="dashboard-tab" data-tab="mine" role="tab" aria-selected="false">Minhas ofertas <span class="tab-count" id="myCount">0</span></button>
+          <button type="button" class="dashboard-tab" data-tab="account" role="tab" aria-selected="false">Minha conta</button>
+        </div>
+
+        <section id="panelNew">
+          <form id="listingForm" novalidate>
+            <div class="form-grid">
+              <label>Nome do peixe<input name="fish" required placeholder="Ex.: Pescada amarela"></label>
+              <label>Preço por kg (R$)<input name="price" required type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="25,00"></label>
+              <label>Quantidade aproximada (kg)<input name="quantity" type="number" inputmode="decimal" min="0" step="0.5" placeholder="10"></label>
+              <label>Disponibilidade<select name="status"><option value="available">Disponível agora</option><option value="order">Aceita encomenda</option></select></label>
+              <label class="full">Foto do peixe
+                <input name="photo" id="photoInput" type="file" accept="image/*">
+                <img class="photo-preview hidden" id="photoPreview" alt="Prévia da foto escolhida">
+              </label>
+              <label class="full">Descrição<textarea name="description" rows="3" placeholder="Tamanho, tipo de corte, forma de entrega…"></textarea></label>
+            </div>
+            <p class="form-error hidden" role="alert"></p>
+            <button class="btn btn-primary submit-btn" type="submit">Publicar oferta</button>
+          </form>
+        </section>
+
+        <section id="panelMine" class="hidden"><div id="myOffersList" class="my-offers-list"></div></section>
+
+        <section id="panelAccount" class="hidden">
+          <dl class="account-info" id="accountInfo"></dl>
+          <h3 class="subhead">Seus dados de vendedor</h3>
+          <form class="auth-form profile-form" id="accountForm" novalidate>
+            <label>Seu nome ou nome da banca<input name="seller" required></label>
+            <label>WhatsApp com DDD<input name="phone" required inputmode="tel"></label>
+            <label>Local da banca ou ponto de venda<input name="location"></label>
+            <p class="form-error hidden" role="alert"></p>
+            <button class="btn btn-primary submit-btn" type="submit">Salvar alterações</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalhes da oferta -->
+  <div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="modal-card detail-card" tabindex="-1">
+      <button class="close-modal" type="button" data-close aria-label="Fechar">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
